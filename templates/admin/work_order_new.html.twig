@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<a href="{{ path('app_admin_work_orders') }}" class="mb-3 d-inline-block"><i class="fas fa-arrow-left me-1"></i> Retour</a>
+<h4 class="mb-4">Creer un ordre de travaux</h4>
+<div class="card"><div class="card-body"><form method="post"><div class="row mb-3"><div class="col-md-6"><label class="form-label">Hotel</label><select id="hotelSelect" class="form-select" required><option value="">Selectionner</option>{% for h in hotels %}<option value="{{ h.id }}">{{ h.name }}</option>{% endfor %}</select></div><div class="col-md-6"><label class="form-label">Chambre</label><select name="room" id="roomSelect" class="form-select" required><option value="">Hotel d'abord</option></select></div></div><div class="row mb-3"><div class="col-md-6"><label class="form-label">Type</label><select name="workType" class="form-select" required><option value="">Selectionner</option>{% for t in workTypes %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></div><div class="col-md-6"><label class="form-label">Priorite</label><select name="priority" class="form-select"><option value="low">Basse</option><option value="medium" selected>Moyenne</option><option value="high">Haute</option></select></div></div><div class="mb-3"><label class="form-label">Titre</label><input type="text" name="title" class="form-control" required></div><div class="mb-3"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="3"></textarea></div><div class="row mb-3"><div class="col-md-4"><label class="form-label">Date debut</label><input type="date" name="plannedStartDate" class="form-control" required></div><div class="col-md-4"><label class="form-label">Date fin</label><input type="date" name="plannedEndDate" class="form-control" required></div><div class="col-md-4"><label class="form-label">Cout estime</label><input type="number" name="estimatedCost" class="form-control" step="0.01"></div></div><button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Creer</button></form></div></div>
+{% endblock %}
+{% block javascripts %}
+<script>
+document.getElementById('hotelSelect').addEventListener('change', function() {
+    const hotelId = this.value;
+    const roomSelect = document.getElementById('roomSelect');
+    roomSelect.innerHTML = '<option value="">Chargement...</option>';
+    if (hotelId) {
+        fetch('/admin/rooms/' + hotelId).then(r => r.json()).then(rooms => {
+            roomSelect.innerHTML = '<option value="">Selectionner</option>';
+            rooms.forEach(r => { roomSelect.innerHTML += '<option value="' + r.id + '">' + r.roomNumber + '</option>'; });
+        });
+    } else { roomSelect.innerHTML = '<option value="">Hotel d\'abord</option>'; }
+});
+</script>
+{% endblock %}

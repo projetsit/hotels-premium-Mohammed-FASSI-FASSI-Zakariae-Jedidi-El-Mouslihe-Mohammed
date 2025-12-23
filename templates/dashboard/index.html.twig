@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h4 class="mb-4">Bienvenue, {{ app.user.firstName }}</h4>
+{% if is_granted('ROLE_ADMIN') %}
+<div class="row mb-4">
+    <div class="col-md-3"><div class="card"><div class="card-body d-flex align-items-center"><div class="bg-primary bg-opacity-10 rounded p-3 me-3"><i class="fas fa-building text-primary"></i></div><div><div class="text-muted small">Hotels</div><div class="h4 mb-0">{{ hotels|length }}</div></div></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body d-flex align-items-center"><div class="bg-info bg-opacity-10 rounded p-3 me-3"><i class="fas fa-door-open text-info"></i></div><div><div class="text-muted small">Chambres</div><div class="h4 mb-0">{% set t=0 %}{% for h in hotels %}{% set t=t+h.roomCount %}{% endfor %}{{ t }}</div></div></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body d-flex align-items-center"><div class="{{ delayedCount > 0 ? 'bg-danger' : 'bg-secondary' }} bg-opacity-10 rounded p-3 me-3"><i class="fas fa-tools {{ delayedCount > 0 ? 'text-danger' : 'text-secondary' }}"></i></div><div><div class="text-muted small">Retards</div><div class="h4 mb-0 {{ delayedCount > 0 ? 'text-danger' : '' }}">{{ delayedCount }}</div></div></div></div></div>
+</div>
+{% endif %}
+<h5 class="mb-3">Nos hotels</h5>
+<div class="row">{% for hotel in hotels %}<div class="col-md-4 mb-3"><a href="{{ path('app_hotel_show', {id: hotel.id}) }}" class="text-decoration-none"><div class="card h-100"><div class="bg-primary text-white p-4"><h5 class="mb-1">{{ hotel.name }}</h5><small>{{ hotel.city }}</small></div><div class="card-body"><div class="d-flex justify-content-between"><span class="text-muted">{{ hotel.roomCount }} chambres</span><span class="text-primary">Voir <i class="fas fa-arrow-right"></i></span></div></div></div></a></div>{% endfor %}</div>
+{% endblock %}
